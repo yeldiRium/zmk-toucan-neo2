@@ -23,6 +23,7 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 #include "battery.h"
 #include "battery_peripheral.h"
+#include "firmware.h"
 #include "layer.h"
 #include "output.h"
 #include "profile.h"
@@ -49,6 +50,7 @@ static void draw_top(lv_obj_t *widget, lv_color_t cbuf[], const struct status_st
     }
 
     // Draw widgets
+    draw_firmware_name(canvas);
     draw_output_status(canvas, state);
     draw_layer_status(canvas, state);
     draw_profile_status(canvas, state);
